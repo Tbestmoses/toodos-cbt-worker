@@ -6,4 +6,4 @@ compatibility_date = "2026-12-17"
 [[d1_databases]]
 binding = "STUDENT_DB"
 database_name = "toodos-cbt-students"
-database_id = "PASTE_YOUR_DATABASE_ID_HERE"
+database_id = "798d2bc7-683a-49d8"
