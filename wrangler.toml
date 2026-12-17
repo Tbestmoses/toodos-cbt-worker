@@ -1,0 +1,9 @@
+
+name = "toodos-cbt-auth"
+main = "worker.js"
+compatibility_date = "2026-12-17"
+
+[[d1_databases]]
+binding = "STUDENT_DB"
+database_name = "toodos-cbt-students"
+database_id = "PASTE_YOUR_DATABASE_ID_HERE"
