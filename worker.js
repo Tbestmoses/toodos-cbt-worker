@@ -311,7 +311,22 @@ async function handle(request, env) {
       "UPDATE student_credentials SET failed_attempts=0,locked_until=NULL WHERE admission_number=?1"
     ).bind(admission).run();
 
-    return json({
+    return json({const profile = await env.STUDENT_DB.prepare(
+  "SELECT full_name,class_name,session FROM student_profiles WHERE admission_number=?1"
+).bind(admission).first();
+
+if (!profile) {
+  return json({ error: "Student profile is unavailable" }, 404);
+}
+
+return json({
+  customToken: await createCustomToken(row.firebase_uid, getServiceAccount(env)),
+  admissionNumber: admission,
+  fullName: profile.full_name,
+  className: profile.class_name,
+  session: profile.session,
+  mustChangePassword: !!row.must_change_password
+});
       customToken: await createCustomToken(row.firebase_uid, getServiceAccount(env)),
       admissionNumber: admission,
       mustChangePassword: !!row.must_change_password
